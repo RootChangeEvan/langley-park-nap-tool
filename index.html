@@ -440,6 +440,7 @@
   .eco-gapstrip b{ display:block; font-size:13px; margin-bottom:3px; }
   .eco-note{ font-size:12.5px; color:var(--ink-soft); background:var(--amber-tint); border-left:4px solid var(--amber); padding:9px 12px; border-radius:4px; margin:0 0 14px; }
   .eco-foot{ font-size:12px; color:var(--ink-soft); margin-top:16px; line-height:1.55; }
+  .nap-vbtns{ display:flex; gap:12px; flex-wrap:wrap; margin:0 0 22px; }
   .nap-panels{ margin-top:8px; }
   .nap-ptoggle{ margin-right:10px; }
   .nap-panel{ margin:10px 0 4px; padding:12px 14px; background:var(--paper); border:1px solid var(--line); border-radius:6px; }
@@ -533,7 +534,7 @@
   var currentTab = 'overview';
   var openNotes = {};
   var napOpenNotes = {};
-  var NAPUI = { view:'sections', open:{} };
+  var NAPUI = { view:'draft', open:{} };
   var sourcesExpanded = false;
   var NAP_STATUS_ORDER = ['not_started','drafted','needs_review','complete'];
   var NAP_STATUS_LABEL = { not_started:'Not started', drafted:'Drafted', needs_review:'Needs review', complete:'Complete' };
@@ -1087,6 +1088,7 @@
 
   // ---------- NAP Workbook compliance tracker ----------
   function renderNapWorkbook(){
+    if (NAPUI.view!=='sections') return napViewSwitch() + (NAPUI.view==='checklist' ? renderNeedsTab() : renderDraftTab());
     var secs = STATE.napSections;
     var shipped = secs.filter(function(s){ return s.in_final_nap; });
     var prep = secs.filter(function(s){ return !s.in_final_nap; });
@@ -1135,10 +1137,9 @@
 
 
   function napViewSwitch(){
-    return '<div class="eco-bar" style="margin-top:6px"><div class="eco-seg" role="tablist" aria-label="Workbook view">' +
-      '<button role="tab" aria-selected="'+(NAPUI.view==='sections')+'" class="'+(NAPUI.view==='sections'?'on':'')+'" data-nap-view="sections">By section</button>' +
-      '<button role="tab" aria-selected="'+(NAPUI.view==='draft')+'" class="'+(NAPUI.view==='draft'?'on':'')+'" data-nap-view="draft">Draft the NAP</button>' +
-      '<button role="tab" aria-selected="'+(NAPUI.view==='checklist')+'" class="'+(NAPUI.view==='checklist'?'on':'')+'" data-nap-view="checklist">Evidence checklist (all sections)</button></div></div>';
+    return '<div class="nap-vbtns" role="tablist" aria-label="Workbook view">' +
+      '<button role="tab" aria-selected="'+(NAPUI.view==='checklist')+'" class="toplevel-btn'+(NAPUI.view==='checklist'?' active':'')+'" data-nap-view="checklist">Evidence Needs</button>' +
+      '<button role="tab" aria-selected="'+(NAPUI.view==='draft')+'" class="toplevel-btn'+(NAPUI.view==='draft'?' active':'')+'" data-nap-view="draft">Draft the NAP</button></div>';
   }
   function napReadinessBar(){
     var finals = STATE.napSections.filter(function(s){ return s.in_final_nap; });
