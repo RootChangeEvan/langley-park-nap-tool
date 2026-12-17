@@ -706,12 +706,12 @@
 
   function renderAll(){
     var bs = document.getElementById('brandSub'); if (bs) bs.textContent = weekLabel();
-    if (currentTab==='draft'){ NAPUI.view='sections'; currentTab='nap'; }
+    if (currentTab==='draft'){ NAPUI.view='draft'; currentTab='nap'; }
     if (currentTab==='needs'){ NAPUI.view='checklist'; currentTab='nap'; }
     renderTopbar();
     renderNavBody();
     var main=document.getElementById('main');
-    if (currentTab==='draft'){ NAPUI.view='sections'; currentTab='nap'; }
+    if (currentTab==='draft'){ NAPUI.view='draft'; currentTab='nap'; }
     if (currentTab==='needs'){ NAPUI.view='checklist'; currentTab='nap'; }
     if (currentTab==='overview') main.innerHTML = renderOverview();
     else if (currentTab==='ask') main.innerHTML = renderAsk();
@@ -1107,6 +1107,7 @@
 
     html += napViewSwitch();
     if (NAPUI.view==='checklist'){ return html + renderNeedsTab(); }
+    if (NAPUI.view==='draft'){ return html + renderDraftTab(); }
     html += napReadinessBar();
     html += '<h3 style="margin:26px 0 4px;">Sections of the final NAP document</h3>';
     html += '<div class="meta" style="margin-bottom:14px;">These are the sections WJWI\u2019s workbook \u2014 and the Child First Authority example NAP \u2014 indicate the finished plan needs.</div>';
@@ -1136,6 +1137,7 @@
   function napViewSwitch(){
     return '<div class="eco-bar" style="margin-top:6px"><div class="eco-seg" role="tablist" aria-label="Workbook view">' +
       '<button role="tab" aria-selected="'+(NAPUI.view==='sections')+'" class="'+(NAPUI.view==='sections'?'on':'')+'" data-nap-view="sections">By section</button>' +
+      '<button role="tab" aria-selected="'+(NAPUI.view==='draft')+'" class="'+(NAPUI.view==='draft'?'on':'')+'" data-nap-view="draft">Draft the NAP</button>' +
       '<button role="tab" aria-selected="'+(NAPUI.view==='checklist')+'" class="'+(NAPUI.view==='checklist'?'on':'')+'" data-nap-view="checklist">Evidence checklist (all sections)</button></div></div>';
   }
   function napReadinessBar(){
