@@ -1981,8 +1981,7 @@
       });
     });
     ps.filter(function(p){ return !p.primary; }).forEach(function(p,i){ pos[p.id] = { x:ECO_HUB.x + i*40 - 20, y:ECO_HUB.y + 150 }; });
-    if (anchors[0]) pos[anchors[0].id] = { x:ECO_HUB.x-38, y:ECO_HUB.y-4 };
-    if (anchors[1]) pos[anchors[1].id] = { x:ECO_HUB.x+38, y:ECO_HUB.y-4 };
+    anchors.forEach(function(a){ if (a.name==='CASA') pos[a.id] = { x:ECO_HUB.x, y:ECO_HUB.y+4 }; });
     var gov = d.gov.filter(function(g){ return /Collective Action Cluster|Coordination Circle/.test(g.body); })[0];
     ECO.m = { byId:byId, ps:ps, anchors:anchors, pos:pos, srcMap:srcMap, govStatus: gov ? gov.status : null, govAsOf: gov ? gov.status_as_of : null,
       partnerLinks: d.rels.filter(function(r){ var a = byId[r.from_partner_id], b = byId[r.to_partner_id]; return a && b && a.type!=='anchor' && b.type!=='anchor'; }).length };
@@ -2057,14 +2056,15 @@
       });
     }
     s += '<circle cx="'+ECO_HUB.x+'" cy="'+ECO_HUB.y+'" r="'+ECO_HUB.r+'" fill="#F2C12E" fill-opacity=".16" stroke="#B8860B" stroke-width="3"/>' +
-      '<text x="'+ECO_HUB.x+'" y="'+(ECO_HUB.y-56)+'" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="13" fill="#6B4A00">Coordination Circle</text>' +
-      '<text x="'+ECO_HUB.x+'" y="'+(ECO_HUB.y+66)+'" text-anchor="middle" font-size="10.5" fill="#6B4040">'+(m.govStatus ? esc(m.govStatus.charAt(0).toUpperCase()+m.govStatus.slice(1)) : 'Proposed')+'</text>';
+      '<text x="'+ECO_HUB.x+'" y="'+(ECO_HUB.y-46)+'" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="13" fill="#6B4A00">Coordination</text>' +
+      '<text x="'+ECO_HUB.x+'" y="'+(ECO_HUB.y-30)+'" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="13" fill="#6B4A00">Circle</text>' +
+      '<text x="'+ECO_HUB.x+'" y="'+(ECO_HUB.y+64)+'" text-anchor="middle" font-size="10.5" fill="#6B4040">'+(m.govStatus ? esc(m.govStatus.charAt(0).toUpperCase()+m.govStatus.slice(1)) : 'Proposed')+'</text>';
     m.anchors.forEach(function(p){
       var q = m.pos[p.id]; if (!q) return;
       s += '<g class="eco-node" tabindex="0" role="button" data-eco-sel="'+p.id+'" aria-label="'+esc(p.name+', anchor organization')+'">' +
         '<circle cx="'+q.x+'" cy="'+q.y+'" r="21" fill="'+(p.name==='CASA'?'#3D0000':'#B8860B')+'" stroke="#fff" stroke-width="2"/>' +
         (ECO.sel===p.id?'<circle cx="'+q.x+'" cy="'+q.y+'" r="28" fill="none" stroke="#1A0A0A" stroke-width="2" stroke-dasharray="3 3"/>':'') +
-        '<text x="'+q.x+'" y="'+(q.y+38)+'" text-anchor="middle" font-weight="700">'+esc(p.name==='ENOUGH Initiative'?'ENOUGH':p.name)+'</text></g>';
+        '<text x="'+q.x+'" y="'+(q.y+38)+'" text-anchor="middle" font-weight="700">'+esc(p.name)+'</text></g>';
     });
     m.ps.forEach(function(p){
       var q = m.pos[p.id]; if (!q) return;
